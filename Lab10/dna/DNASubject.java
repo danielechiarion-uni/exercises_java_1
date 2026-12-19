@@ -24,4 +24,13 @@ public class DNASubject{
     
     return true;
   }
+  
+  @Override
+  public String toString(){
+    String output = name + " - ";
+    for(int number : this.strOccurrences){
+      output += number + " ";
+    }
+    return output;
+  }
 }
