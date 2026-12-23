@@ -22,8 +22,9 @@ public class FixedArrayStack implements Stack{
 	/**
 		Constructor for the fixed array stack
 		creating an array with the default size of the class.
+		@throws IllegalArgumentException when the default size is not valid
 	*/
-	public FixedArrayStack(){
+	public FixedArrayStack()throws IllegalArgumentException{
 		this(ARRAYDEFAULTSIZE);
 	}
 	
