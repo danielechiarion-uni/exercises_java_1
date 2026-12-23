@@ -31,8 +31,13 @@ public class FixedArrayStack implements Stack{
 		Overload constructor of the fixed array stack
 		with an initial size expressed
 		@param initialSize initial size of the array
+		@throws IllegalArgumentException when the initial size is not valid
 	*/
-	public FixedArrayStack(int initialSize){
+	public FixedArrayStack(int initialSize)throws IllegalArgumentException{
+		if(initialSize <= 0){
+			throw new IllegalArgumentException("Initial size given not valid");
+		}
+		
 		this.size = 0;
 		this.array = new Object[initialSize];
 	}
