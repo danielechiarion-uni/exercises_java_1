@@ -71,7 +71,7 @@ public class FixedCircularArrayQueue implements Queue{
 		}
 		
 		this.array[this.back] = obj; 
-		this.back = ArrayUtils.circularIncreaseIndex(this.back); // update the index
+		this.back = ArrayUtils.circularIncreaseIndex(this.back, this.array); // update the index
 	}
 	
 	@Override
@@ -88,7 +88,7 @@ public class FixedCircularArrayQueue implements Queue{
 	@Override
 	public Object dequeue()throws EmptyQueueException{
 		Object obj = this.getFront(); // first call the method to return the object
-		this.front = ArrayUtils.circularIncreaseIndex(this.back); // then update the index
+		this.front = ArrayUtils.circularIncreaseIndex(this.back, this.array); // then update the index
 		return obj; // return the object
 	}
 }
