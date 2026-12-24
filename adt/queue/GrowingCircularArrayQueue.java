@@ -26,7 +26,7 @@ public class GrowingCircularArrayQueue extends FixedCircularArrayQueue{
 			copy this part to the back in order to exploit the new space
 			inside the queue in the correct way */
 			if(this.back<this.front){
-				for(int i=0; i<back;i++){
+				for(int i=0; i<this.back;i++){
 					this.array[i] = this.array[previousSize+i];
 				}
 				this.back += previousSize; // update the back index
