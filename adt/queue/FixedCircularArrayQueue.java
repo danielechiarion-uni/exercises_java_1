@@ -3,6 +3,7 @@ package queue;
 import interfaces.Queue;
 import exceptions.EmptyQueueException;
 import exceptions.FullQueueException;
+import tools.ArrayUtils;
 
 /**
 	Class implementing fixed-size queue using
@@ -47,7 +48,7 @@ public class FixedCircularArrayQueue implements Queue{
 	
 	@Override
 	public boolean isEmpty(){
-		return this.front == this.back;
+		return ArrayUtils.isCircularEmpty(this.front, this.back); // call the static method
 	}
 	
 	@Override
@@ -56,28 +57,10 @@ public class FixedCircularArrayQueue implements Queue{
 		this.back = 0;
 	}
 	
-	/* method to understand if 
-	the array is full */
+	/* function to understand if the
+	queue is full */
 	protected boolean isFull(){
-		/* when the front index is under the back index
-		they can occupy a maximum of length-1 position. 
-		when front == back it means the array is empty. */
-		if(this.front<this.back && this.back-this.front == this.array.length-1){
-			return true;
-		}
-		/* if the back is under the front index the logic is similar, 
-		but, in this case, the difference of position has to be 1 */
-		else if(this.back < this.front && this.front-this.back==1){
-			return true;
-		}
-		
-		return false;
-	}
-	
-	/* method to increase correctly the index
-	using the circular logic */
-	protected int increaseIndex(int index){
-		return ++index % this.array.length;
+		return ArrayUtils.isCircularFull(this.array, this.front, this.back);
 	}
 	
 	@Override
@@ -88,7 +71,7 @@ public class FixedCircularArrayQueue implements Queue{
 		}
 		
 		this.array[this.back] = obj; 
-		this.back = this.increaseIndex(this.back); // update the index
+		this.back = ArrayUtils.circularIncreaseIndex(this.back); // update the index
 	}
 	
 	@Override
@@ -105,7 +88,7 @@ public class FixedCircularArrayQueue implements Queue{
 	@Override
 	public Object dequeue()throws EmptyQueueException{
 		Object obj = this.getFront(); // first call the method to return the object
-		this.front = this.increaseIndex(this.front); // then update the index
+		this.front = ArrayUtils.circularIncreaseIndex(this.back); // then update the index
 		return obj; // return the object
 	}
 }
