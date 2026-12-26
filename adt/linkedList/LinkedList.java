@@ -1,6 +1,9 @@
 package linkedList;
 
+import java.util.NoSuchElementException;
+
 import interfaces.Container;
+import interfaces.ListIterator;
 import exceptions.EmptyLinkedListException;
 import tools.ListNode;
 
@@ -16,7 +19,7 @@ public class LinkedList implements Container{
 	
 	/**
 		Constructor of the linked list
-		putting head and tail to a null reference,
+		putting head and tail to a void list node reference,
 		at the beginning.
 	*/
 	public LinkedList() {
@@ -90,12 +93,6 @@ public class LinkedList implements Container{
 		ListNode n = new ListNode(e, null); // ad the last element with null reference
 		this.tail.setNext(n); // set next reference to the tail
 		this.tail = n; // assign at the end the new list node to the tail
-		
-		/* if the list was empty before, that means the 
-		reference to the head value is null, change it assigning the new reference */
-		if(this.head.getNext() == null){
-			this.head.setNext(n);
-		}
 	}
 	
 	/**
@@ -146,5 +143,79 @@ public class LinkedList implements Container{
 		this.tail = node; // assign the previous node to the tail
 		
 		return returnObject;
+	}
+	
+	/**
+		Method to get a new iterator to operate
+		with the elements of the linked list without violating the incapsulation
+		@return iterator of the linked list
+	*/
+	public ListIterator getIterator(){
+		return new LinkedListIterator(this.head);
+	}
+	
+	/* *** PRIVATE CLASS *** */
+	/* list iterator to handle operations with list nodes
+	without violating incapsulation */
+	private class LinkedListIterator implements ListIterator{
+		/* define attributes */
+		protected ListNode previous; // previous list node
+		protected ListNode current; // current list node selected
+		
+		/* constructor accepting the first list node
+		where to start the iterator operations */
+		public LinkedListIterator(ListNode head){
+			this.current = head;
+			this.previous = null;
+		}
+		
+		@Override
+		public boolean hasNext(){
+			return this.current.getNext() != null;
+		}
+		
+		@Override
+		public Object next() throws NoSuchElementException{
+			if(!this.hasNext())
+				throw new NoSuchElementException();
+			
+			this.previous = this.current; // set the previous to the current
+			this.current = this.current.getNext(); // to the current assing the next
+			return this.current.getElement();
+		}
+		
+		@Override
+		public void add(Object x){
+			ListNode n = new ListNode(x, this.current.getNext()); // create the new node
+			this.current.setNext(n); // set the next reference of the current node to the new node
+			/* make the current node the previous one
+			and the new node to current */
+			this.previous = this.current;
+			this.current = n;
+			
+			/* if we are at the end of the linked list
+			assing the new node to the tail */
+			if(this.current.getNext() == null){
+				tail = this.current;
+			}
+		}
+		
+		@Override
+		public void remove()throws IllegalStateException{
+			/* if there is no previous reference before 
+			throw an illegal state exception */
+			if(this.previous == null){
+				throw new IllegalStateException();
+			}
+			
+			this.previous.setNext(this.current.getNext()); // skip the reference of the current object
+			this.current = this.previous; // set the current node to the previous one
+			this.previous = null; // delete the previous reference
+			
+			/* handle the tail problem */
+			if(this.current.getNext() == null){
+				tail = this.current;
+			}
+		}
 	}
 }
